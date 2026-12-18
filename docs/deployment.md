@@ -80,3 +80,28 @@ Docker following the daemon troubleshooting guide above, preserving existing
 daemon settings. A separate BuildKit builder may require its own DNS configuration.
 Verify resolution again before retrying deployment. Runtime Compose service DNS
 settings do not configure Dockerfile `RUN` networking.
+
+On a Linux Docker host, compare host, default-container, and host-network DNS:
+
+```sh
+getent hosts deb.debian.org
+docker run --rm php:8.3-fpm getent hosts deb.debian.org
+docker run --rm --network host php:8.3-fpm getent hosts deb.debian.org
+```
+
+If the host and host-network checks succeed but the default-container check fails,
+the Compose file supports using the host network for build steps:
+
+```sh
+DOCKER_BUILD_NETWORK=host sh deploy.sh
+```
+
+Sync the updated `docker-compose.yml` to the server before using this option.
+This bypasses the build's default network and uses host networking for both npm
+and APT steps. It only changes build networking; running services retain their
+existing networks. It does not fix a failing host resolver. The default remains
+`default`. See [Compose build networking](https://docs.docker.com/reference/compose-file/build/#network).
+
+Builders that reject `network.host` need that entitlement enabled by their
+administrator, or their DNS repaired instead. Do not switch builders blindly;
+their networks and caches can differ.

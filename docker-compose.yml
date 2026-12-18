@@ -3,6 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      network: ${DOCKER_BUILD_NETWORK:-default}
     container_name: portal-naramakna
     restart: unless-stopped
     working_dir: /var/www
