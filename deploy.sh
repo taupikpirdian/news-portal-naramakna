@@ -1,14 +1,15 @@
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
-trap 'echo "❌ Deployment failed. Check the error above; deployment did not complete." >&2' ERR
+trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Deployment failed. Check the error above; deployment did not complete." >&2; fi' 0
 
 echo "🚀 Starting deployment..."
 
 # Build image dulu (app masih jalan)
 
-echo "🔨 Rebuilding Docker image (no cache)..."
-docker compose build --no-cache app
+echo "🔨 Building Docker image (cache enabled unless overridden)..."
+# Forward optional build flags, e.g. sh deploy.sh --no-cache --pull.
+docker compose build "$@" app
 
 # Recreate container tanpa mematikan service lain
 

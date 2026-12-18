@@ -3,6 +3,9 @@
 .idea
 .vscode
 .DS_Store
+.agents
+.codex
+.aws
 
 .env
 .env.*
@@ -13,6 +16,18 @@ node_modules
 public/build
 public/hot
 public/storage
+auth.json
+bootstrap/cache/*.php
+storage/*.key
+storage/pail
+storage/app/*
+!storage/app/.gitignore
+!storage/app/private
+storage/app/private/*
+!storage/app/private/.gitignore
+!storage/app/public
+storage/app/public/*
+!storage/app/public/.gitignore
 
 storage/logs/*
 !storage/logs/.gitignore
